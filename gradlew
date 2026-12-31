@@ -7,17 +7,17 @@ WRAPPER_PROP="$APP_HOME/gradle/wrapper/gradle-wrapper.properties"
 
 DIST_URL="$(sed -n 's/^distributionUrl=//p' "$WRAPPER_PROP" | sed 's/\\//g')"
 ZIP_NAME="$(basename "$DIST_URL")"
-DIST_DIR="$GRADLE_USER_HOME/wrapper/dists/${ZIP_NAME%.zip}"
+DIST_ROOT="$GRADLE_USER_HOME/wrapper/dists/${ZIP_NAME%.zip}"
+ZIP_PATH="$GRADLE_USER_HOME/$ZIP_NAME"
 
-if [ ! -x "$DIST_DIR/bin/gradle" ]; then
-  mkdir -p "$DIST_DIR"
-  curl -fsSL "$DIST_URL" -o "$GRADLE_USER_HOME/$ZIP_NAME"
-  unzip -qo "$GRADLE_USER_HOME/$ZIP_NAME" -d "$GRADLE_USER_HOME/wrapper/dists"
-  EXTRACTED="$(find "$GRADLE_USER_HOME/wrapper/dists" -maxdepth 2 -name gradle -type f | head -n 1)"
-  if [ -n "$EXTRACTED" ]; then
-    chmod +x "$EXTRACTED"
-    exec "$EXTRACTED" "$@"
-  fi
+GRADLE_BIN="$(find "$DIST_ROOT" -path '*/bin/gradle' -type f 2>/dev/null | head -n 1 || true)"
+
+if [ -z "$GRADLE_BIN" ]; then
+  mkdir -p "$DIST_ROOT"
+  curl -fsSL "$DIST_URL" -o "$ZIP_PATH"
+  unzip -qo "$ZIP_PATH" -d "$DIST_ROOT"
+  GRADLE_BIN="$(find "$DIST_ROOT" -path '*/bin/gradle' -type f | head -n 1)"
 fi
 
-exec "$DIST_DIR/bin/gradle" "$@"
+chmod +x "$GRADLE_BIN"
+exec "$GRADLE_BIN" "$@"
