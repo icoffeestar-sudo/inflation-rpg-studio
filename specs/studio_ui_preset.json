@@ -1,0 +1,12 @@
+{
+  "act": 1,
+  "zone_id": "world_ui_preset_01",
+  "level_range": [1, 100],
+  "drops": ["custom_acc_01", "custom_armor_01"],
+  "rebirth_scaling": 0.10,
+  "ui_theme": {
+    "layout": "vertical_9_16",
+    "screens": ["start", "menu", "status", "boss_rush", "shop", "codex"],
+    "warp_sphere_gate_act": 6
+  }
+}
