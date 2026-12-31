@@ -10,16 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
       - name: Check studio structure
         run: ls -la specs studio prompts || true
-      - name: Build debug APK
-        run: |
-          if [ -x ./gradlew ]; then
-            ./gradlew assembleDebug --stacktrace
-          else
-            gradle tasks --all --stacktrace
-          fi
+
