@@ -1,0 +1,2 @@
+9:16 vertical pixel art sprite sheet on a solid #FF00FF chroma key background.
+Custom inflation RPG world pack: map tile, mob, weapon, armor, accessory only.
