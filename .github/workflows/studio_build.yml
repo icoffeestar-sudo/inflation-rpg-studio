@@ -11,5 +11,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check studio structure
-        run: ls -la specs studio prompts || true
+        name: Studio Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check studio structure
+        run: ls -la specs studio specs/prompts
+
 
