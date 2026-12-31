@@ -24,6 +24,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check studio structure
-        run: ls -la specs studio specs/prompts
+        ls -la specs studio specs/prompts
 
 
