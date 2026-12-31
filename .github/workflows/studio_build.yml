@@ -11,4 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check studio structure
-        run: ls -la specs studio specs/prompts
+        run: |
+          set -e
+          for dir in specs studio specs/prompts; do
+            if [ ! -d "$dir" ]; then
+              echo "MISSING REQUIRED DIR: $dir"
+              exit 1
+            fi
+          done
+          ls -la specs studio specs/prompts
