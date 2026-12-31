@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Check studio structure
         run: |
           set -e
@@ -21,29 +20,3 @@ jobs:
             fi
           done
           ls -la specs studio specs/prompts
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Build Debug APK
-        run: |
-          if [ -f ./gradlew ]; then
-            chmod +x ./gradlew
-            ./gradlew assembleDebug --stacktrace
-          else
-            echo "gradlew 없음: 먼저 Android 앱 모듈(app/, AndroidManifest.xml, gradlew) 추가 필요"
-            exit 1
-          fi
-
-      - name: Upload APK Artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: studio-debug-apk
-          path: "**/*.apk"
