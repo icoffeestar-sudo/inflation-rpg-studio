@@ -1,0 +1,7 @@
+{
+  "act": 1,
+  "zone_id": "world_zone_01",
+  "level_range": [1, 100],
+  "drops": ["custom_weapon_01", "custom_mob_core_01"],
+  "rebirth_scaling": 0.10
+}
